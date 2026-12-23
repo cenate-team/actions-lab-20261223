@@ -1,0 +1,20 @@
+name: Actions lab
+run-name: Actions lab ${{ inputs.mode }}
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options:
+          - finish
+          - cancel
+        required: true
+permissions: {}
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: echo "Synthetic Actions lab"
+      - if: inputs.mode == 'cancel'
+        run: sleep 150
